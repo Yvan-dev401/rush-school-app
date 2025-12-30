@@ -1,0 +1,235 @@
+<div class="profile-container">
+  <header class="profile-header">
+    <h1>Mon Profil</h1>
+    <div class="header-actions">
+      @if (!isEditing()) {
+        <button class="btn btn-primary" (click)="toggleEdit()">
+          <span class="icon">✏️</span> Modifier
+        </button>
+      } @else {
+        <button class="btn btn-success" (click)="saveProfile()">
+          <span class="icon">💾</span> Sauvegarder
+        </button>
+        <button class="btn btn-secondary" (click)="toggleEdit()">
+          <span class="icon">❌</span> Annuler
+        </button>
+      }
+      <button class="btn btn-export" (click)="exportToPDF()">
+        <span class="icon">📄</span> Exporter CV (PDF)
+      </button>
+      <button class="btn btn-logout" (click)="logout()">
+        <span class="icon">🚪</span> Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <main class="profile-content">
+    <!-- Informations personnelles -->
+    <section class="card">
+      <h2>Informations personnelles</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Prénom</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.firstName" />
+          } @else {
+            <p>{{ profile.firstName }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.lastName" />
+          } @else {
+            <p>{{ profile.lastName }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          @if (isEditing()) {
+            <input type="email" [(ngModel)]="profile.email" />
+          } @else {
+            <p>{{ profile.email }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          @if (isEditing()) {
+            <input type="tel" [(ngModel)]="profile.phone" />
+          } @else {
+            <p>{{ profile.phone }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Adresse</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.address" />
+          } @else {
+            <p>{{ profile.address }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Ville</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.city" />
+          } @else {
+            <p>{{ profile.city }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Code postal</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.postalCode" />
+          } @else {
+            <p>{{ profile.postalCode }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Pays</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.country" />
+          } @else {
+            <p>{{ profile.country }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Date de naissance</label>
+          @if (isEditing()) {
+            <input type="date" [(ngModel)]="profile.birthDate" />
+          } @else {
+            <p>{{ profile.birthDate }}</p>
+          }
+        </div>
+        <div class="form-group">
+          <label>Profession</label>
+          @if (isEditing()) {
+            <input type="text" [(ngModel)]="profile.profession" />
+          } @else {
+            <p>{{ profile.profession }}</p>
+          }
+        </div>
+      </div>
+      <div class="form-group full-width">
+        <label>Résumé professionnel</label>
+        @if (isEditing()) {
+          <textarea [(ngModel)]="profile.summary" rows="4"></textarea>
+        } @else {
+          <p class="summary">{{ profile.summary }}</p>
+        }
+      </div>
+    </section>
+
+    <!-- Compétences -->
+    <section class="card">
+      <h2>Compétences</h2>
+      <div class="skills-container">
+        @for (skill of profile.skills; track skill; let i = $index) {
+          <span class="skill-tag">
+            {{ skill }}
+            @if (isEditing()) {
+              <button class="remove-btn" (click)="removeSkill(i)">×</button>
+            }
+          </span>
+        }
+      </div>
+      @if (isEditing()) {
+        <div class="add-skill">
+          <input 
+            type="text" 
+            [(ngModel)]="newSkill" 
+            placeholder="Nouvelle compétence"
+            (keyup.enter)="addSkill()"
+          />
+          <button class="btn btn-small" (click)="addSkill()">Ajouter</button>
+        </div>
+      }
+    </section>
+
+    <!-- Expériences -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Expériences professionnelles</h2>
+        @if (isEditing()) {
+          <button class="btn btn-small" (click)="addExperience()">+ Ajouter</button>
+        }
+      </div>
+      @for (exp of profile.experiences; track exp.id; let i = $index) {
+        <div class="experience-item">
+          @if (isEditing()) {
+            <button class="remove-item-btn" (click)="removeExperience(i)">🗑️</button>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Entreprise</label>
+                <input type="text" [(ngModel)]="exp.company" />
+              </div>
+              <div class="form-group">
+                <label>Poste</label>
+                <input type="text" [(ngModel)]="exp.position" />
+              </div>
+              <div class="form-group">
+                <label>Date de début</label>
+                <input type="month" [(ngModel)]="exp.startDate" />
+              </div>
+              <div class="form-group">
+                <label>Date de fin</label>
+                <input type="text" [(ngModel)]="exp.endDate" placeholder="Présent" />
+              </div>
+              <div class="form-group full-width">
+                <label>Description</label>
+                <textarea [(ngModel)]="exp.description" rows="2"></textarea>
+              </div>
+            </div>
+          } @else {
+            <h3>{{ exp.position }}</h3>
+            <p class="company">{{ exp.company }}</p>
+            <p class="dates">{{ exp.startDate }} - {{ exp.endDate }}</p>
+            <p class="description">{{ exp.description }}</p>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Formation -->
+    <section class="card">
+      <div class="section-header">
+        <h2>Formation</h2>
+        @if (isEditing()) {
+          <button class="btn btn-small" (click)="addEducation()">+ Ajouter</button>
+        }
+      </div>
+      @for (edu of profile.education; track edu.id; let i = $index) {
+        <div class="education-item">
+          @if (isEditing()) {
+            <button class="remove-item-btn" (click)="removeEducation(i)">🗑️</button>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Établissement</label>
+                <input type="text" [(ngModel)]="edu.school" />
+              </div>
+              <div class="form-group">
+                <label>Diplôme</label>
+                <input type="text" [(ngModel)]="edu.degree" />
+              </div>
+              <div class="form-group">
+                <label>Domaine</label>
+                <input type="text" [(ngModel)]="edu.field" />
+              </div>
+              <div class="form-group">
+                <label>Année de début</label>
+                <input type="text" [(ngModel)]="edu.startDate" />
+              </div>
+              <div class="form-group">
+                <label>Année de fin</label>
+                <input type="text" [(ngModel)]="edu.endDate" />
+              </div>
+            </div>
+          } @else {
+            <h3>{{ edu.degree }} - {{ edu.field }}</h3>
+            <p class="school">{{ edu.school }}</p>
+            <p class="dates">{{ edu.startDate }} - {{ edu.endDate }}</p>
+          }
+        </div>
+      }
+    </section>
+  </main>
+</div>

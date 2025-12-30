@@ -1,0 +1,37 @@
+<div class="home-container">
+  <header class="hero">
+    <nav class="navbar">
+      <div class="logo">RushSchool</div>
+      <div class="nav-links">
+        <a routerLink="/authentification" class="nav-link">Connexion</a>
+        <a routerLink="/inscription" class="btn-cta">Inscription</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Bienvenue sur RushSchool</h1>
+      <p class="hero-subtitle">
+        Votre plateforme d'apprentissage en ligne pour atteindre vos objectifs éducatifs
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/inscription" class="btn-primary">Commencer gratuitement</a>
+        <a routerLink="/authentification" class="btn-secondary">Se connecter</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="features">
+    <h2>Pourquoi choisir RushSchool ?</h2>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 RushSchool. Tous droits réservés.</p>
+  </footer>
+</div>
